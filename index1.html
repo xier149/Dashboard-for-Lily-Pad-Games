@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JumpPads</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="modern-header">
+  <div class="header-container">
+    <div class="header-logo">
+      <span class="frog-mascot">🐸</span>
+      <span class="logo-text">JumpPads</span>
+    </div>
+  </div>
+</header>
+
+<!-- Register Modal -->
+<div id="register-section" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.45);z-index:1000;justify-content:center;align-items:center;">
+  <div class="profile-history-card" style="min-width:600px;max-width:1200px;width:auto;border:4px solid #4ade80;border-radius:18px;background:linear-gradient(135deg, #b6e388 0%, #7ec850 100%);padding:20px;">
+    <div class="register-modal-header" style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+      <button id="close-register-section" class="btn pixel-btn btn-small">Close</button>
+      <button id="view-users-btn" class="btn pixel-btn btn-small">View Users</bu5tton>
+    </div>
+
+    <!-- Users List Modal -->
+    <div id="users-list-section" style="display:none;position:fixed;top:0; left:0;width:100vw; height:100vh;background:rgba(0,0,0,0.45);z-index:1100;justify-content:center;align-items:center;">
+      <div class="profile-history-card" style="min-width:400px;max-width:600px;width:90vw;margin:auto;border:4px solid #4ade80;border-radius:18px;background:linear-gradient(135deg, #b6e388 0%, #7ec850 100%);padding:32px 24px 24px 24px;align-items: center;justify-content: center;">
+        <div style="display: flex; justify-content: flex-end; width: 100%; margin-bottom: 8px;">
+          <button id="close-users-list-section" class="btn pixel-btn btn-small">Close</button>
+        </div>
+        <h3 style="margin-bottom:18px;">Players</h3>
+        <table style="width:36%; height: 100%; margin: 12px auto 0 auto; border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th style="text-align:center;">Username</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;">SamplePlayer1</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">SamplePlayer2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <form action="/players/register" method="POST" class="auth-form" novalidate>
+      <div class="form-group">
+        <label for="username" class="form-label">👤 Username</label>
+        <input type="text" id="username" name="username" class="form-input" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+" />
+      </div>
+      <div style="display: flex; justify-content: center;">
+        <button type="submit" class="btn pixel-btn btn-small">🚀 Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<section class="hero-modern hero-pixel">
+  <div class="hero-modern-container">
+    <div class="hero-modern-text">
+      <h1 class="hero-modern-title"><span class="frog-bounce">🐸</span> Jump Race ✦</h1>
+      <p class="hero-modern-subtitle">Think you’ve got quick reflexes and a lucky streak? ✧</p>
+      <p class="hero-modern-description">
+        Test your timing and gamble every jump! One wrong lily pad—and it's game over.
+        Dodge deadly traps, trust your instincts, and race your way to the top.
+      </p>
+      <div class="hero-modern-actions-row">
+        <a href="#" id="show-register-btn" class="btn pixel-btn">🎮 Join the Race</a>
+        <a href="#" id="show-submit-btn" class="btn pixel-btn">📊Scoreboard</a>
+        <a href="#" id="show-leaderboard-btn" class="btn pixel-btn">🥇 Leaderboard</a>
+        <a href="#" id="show-history-btn" class="btn pixel-btn">📜 History</a>
+      </div>
+    </div>
+    <div class="hero-modern-visual">
+      <img src="https://pics.craiyon.com/2023-07-03/a1d93ac756bd4be18a38c139e9042dfe.webp" alt="hero frog" class="hero-modern-img pixel-img" />
+      <div class="pixel-lilypad">🟩</div>
+    </div>
+  </div>
+</section>
+
+<!-- Leaderboard Section -->
+<div id="leaderboard-section" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.45);z-index:1000;justify-content:center;align-items:center;">
+  <div class="leaderboard-table-container" style="min-width:600px;max-width:1200px;width:auto;border:4px solid #4ade80;border-radius:18px;background:linear-gradient(135deg, #b6e388 0%, #7ec850 100%);padding:20px;">
+    <button id="close-leaderboard-section" class="btn pixel-btn btn-small">Close</button>
+    <h2>Ranking</h2>
+    <table class="leaderboard-table" style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr><th>Rank</th><th>Player</th><th>Score</th><th>Victory</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>SamplePlayer</td><td>300</td><td>3</td></tr>
+        <tr><td>2</td><td>AnotherPlayer</td><td>200</td><td>2</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- History Section -->
+<div id="history-section" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.45);z-index:1000;justify-content:center;align-items:center;">
+  <div class="profile-history-card" style="min-width:600px;max-width:1200px;width:auto;border:4px solid #4ade80;border-radius:18px;background:linear-gradient(135deg, #b6e388 0%, #7ec850 100%);padding:20px;">
+    <button id="close-history-section" class="btn pixel-btn btn-small">Close</button>
+    <h2>Match History</h2>
+    <table style="width:100%;border-collapse:collapse;">
+      <thead><tr><th>Player 1</th><th>VS</th><th>Player 2</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Alice</td><td>VS</td><td>Bob</td><td>Win</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Submit Score Section -->
+<div id="submit-section" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.45);z-index:1000;justify-content:center;align-items:center;">
+  <div class="submit-flex" style="min-width:600px;max-width:1200px;width:auto;border:4px solid #4ade80;border-radius:18px;background:linear-gradient(135deg, #b6e388 0%, #7ec850 100%);padding:20px;">
+    <button id="close-submit-section" class="btn pixel-btn btn-small">Close</button>
+    <h2 class="pixel-title">Player's Score ✦</h2>
+    <table style="width:100%;border-collapse:collapse;">
+      <thead><tr><th>Player 1</th><th>Score</th><th>Player 2</th><th>Score</th></tr></thead>
+      <tbody>
+        <tr><td>Alice</td><td>250</td><td>Bob</td><td>180</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- How to Play -->
+<section class="game-instructions">
+  <div class="section-header">
+    <center><h2>How to Play</h2><p>Master the art of lily pad jumping!</p></center>
+  </div>
+</div>
+ 
+<div class="swiper">
+  
+  <div class="swiper-wrapper">
+    
+    <div class="swiper-slide"><div class="instruction-card"><div>⬅️➡️</div><h3 style="font-size: 33px;">Choose Your Path</h3><p style="font-size: 18px;">Only one pad per row is safe. Choose wisely!</p></div></div>
+    <div class="swiper-slide"><div class="instruction-card"><div>🛡️</div><h3 style="font-size: 33px;">Avoid Traps</h3><p style="font-size: 18px;">Hit a trap pad and you're out!</p></div></div>
+    <div class="swiper-slide"><div class="instruction-card"><div>🏁</div><h3 style="font-size: 33px;">Reach the Top</h3><p style="font-size: 18px;">Finish all 8 rows to win!</p></div></div>
+    <div class="swiper-slide"><div class="instruction-card"><div>📊</div><h3 style="font-size: 33px;">View Score</h3><p style="font-size: 18px;">See how you compare.</p></div></div>
+    <div class="swiper-slide"><div class="instruction-card"><div>🏅</div><h3 style="font-size: 33px;">Climb the Leaderboard</h3><p style="font-size: 18px;">Become the champion!</p></div></div>
+   
+  </div>
+  
+  <div class="swiper-pagination"></div>
+
+
+</div>
+
+
+
+<!-- Features -->
+<section class="game-features">
+  <div class="section-header">
+    <center><h2>Game Features</h2><p>What makes Lily Pad Jump special?</p></center>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card"><div>🎯</div><h3>Strategic Gameplay</h3><p>Think fast, jump smart!</p></div>
+    <div class="feature-card"><div>⚡</div><h3>Quick Reflexes</h3><p>Time your jumps perfectly.</p></div>
+    <div class="feature-card"><div>🔄</div><h3>Random Challenges</h3><p>New experience every time.</p></div>
+    <div class="feature-card"><div>🏅</div><h3>Achievements</h3><p>Track your progress.</p></div>
+    <div class="feature-card"><div>🌍</div><h3>Global Leaderboard</h3><p>Compete worldwide.</p></div>
+  </div>
+</section>
+
+
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-content">
+    <span>© 2025 JumpPads. All rights reserved.</span>
+    <span class="footer-social">
+      <a href="#">🐦</a>
+      <a href="#">💬</a>
+    </span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper(".swiper", {
+    effect: "coverflow",
+    grabCursor: true,
+    centeredSlides: true,
+    initialSlide: 2,
+    speed: 600,
+    preventClicks: true,
+    slidesPerView: "auto", 
+    coverflowEffect: { 
+      rotate: 0,
+      stretch: 80,
+      depth: 350,
+      modifier: 1,
+      slideShadows: true,
+    },
+
+    on: {
+      click(event) {
+        swiper.slideTo(this.clickedIndex);
+      },
+    },
+    pagination: {
+    el: ".swiper-pagination",
+  },
+  });
+
+  
+</script>
+
+<script>
+  const show = (id) => document.getElementById(id).style.display = 'flex';
+  const hide = (id) => document.getElementById(id).style.display = 'none';
+
+  document.getElementById('show-register-btn').onclick = e => (e.preventDefault(), show('register-section'));
+  document.getElementById('close-register-section').onclick = () => hide('register-section');
+  document.getElementById('view-users-btn').onclick = () => show('users-list-section');
+  document.getElementById('close-users-list-section').onclick = () => hide('users-list-section');
+
+  document.getElementById('show-submit-btn').onclick = e => (e.preventDefault(), show('submit-section'));
+  document.getElementById('close-submit-section').onclick = () => hide('submit-section');
+
+  document.getElementById('show-leaderboard-btn').onclick = e => (e.preventDefault(), show('leaderboard-section'));
+  document.getElementById('close-leaderboard-section').onclick = () => hide('leaderboard-section');
+
+  document.getElementById('show-history-btn').onclick = e => (e.preventDefault(), show('history-section'));
+  document.getElementById('close-history-section').onclick = () => hide('history-section');
+</script>
+
+</body>
+</html>
