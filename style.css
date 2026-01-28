@@ -655,7 +655,7 @@ header a:hover {
 }
 .pixel-btn.btn-large {
   padding: 16px 32px !important;
-  font-size: 0.95rem !important;
+  font-size: 0.94rem !important;
 }
 .pixel-btn:hover, .pixel-btn:focus {
   box-shadow: 0 8px 0 #3a5c1a, 0 0 16px #7ec850;
